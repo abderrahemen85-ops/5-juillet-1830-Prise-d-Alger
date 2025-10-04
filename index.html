@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="fr">
+<head>    <link rel="stylesheet" href="assist_styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>5 juillet 1830 — Prise d'Alger</title>
+  <style>
+    
+:root{
+      --bg:#f3dcc7;
+      --card:#f7efe3;
+      --accent:#cdb79e; /* soft beige accent */
+      --accent-2:#b08963;
+      --heading:#b08963; /* light brown secondary */
+      --muted:#6b5b4a;
+      --beige-1:#d3c3a3;
+      --beige-2:#cdba9c;
+      --beige-3:#c7b8ae;
+      --beige-4:#baa89a;
+      --glass: rgba(255,255,255,0.06);
+      --maxwidth:1100px;
+      --radius:14px;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --font-serif: "Lora", "Merriweather", serif;
+    }
+
+    *{box-sizing:border-box}
+    body{ text-size-adjust:100%; -webkit-text-size-adjust:100%; -moz-text-size-adjust:100%; margin:0;
+      font-family:var(--font-sans);
+      background: var(--bg); background-image: linear-gradient(180deg, rgba(205,183,158,0.06), rgba(176,137,99,0.04)), linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.0)); color:#1f1f1f;
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+    
+/* Historical-toned accents and subtle section backgrounds */
+.panel{
+  background: linear-gradient(180deg, rgba(255,250,245,0.50), rgba(250,245,240,0.30));
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  padding:18px;
+  border-radius:12px;
+  border: 1px solid rgba(255,255,255,0.42);
+  box-shadow: 0 10px 30px rgba(40,30,20,0.06);
+  color:#222;
+}
+.hero .overlay{
+  background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.15));
+  padding: 18px;
+  border-radius: 8px;
+}
+/* Section backgrounds using warm beiges sampled from images */
+.section-muted{background: linear-gradient(90deg, var(--beige-1), var(--beige-2)); opacity: 0.08; padding: 12px; border-radius: 10px;}
+.footer-muted{background: linear-gradient(90deg, var(--beige-3), var(--beige-4)); opacity: 0.06; padding: 10px; border-radius: 8px;}
+
+
+/* Utility for larger frosted glass rectangles */
+.glass-large{
+  background: linear-gradient(180deg, rgba(255,255,255,0.50), rgba(255,255,255,0.30));
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.40);
+  padding:20px;
+  box-shadow: 0 14px 40px rgba(30,20,10,0.06);
+}
+.nav{
+      position:fixed;top:0;left:0;right:0;
+      height:64px;display:flex;align-items:center;
+      justify-content:space-between;padding:0 20px;
+      background:linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.25));
+      backdrop-filter: blur(4px);
+      z-index:1000; border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand .logo{
+      width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7a5a2b);display:flex;align-items:center;justify-content:center;font-weight:800;
+      font-family:var(--font-serif);
+      box-shadow:0 6px 18px rgba(183,123,43,0.12);
+    }
+    nav a{color:var(--muted);text-decoration:none;margin:0 10px;font-size:15px}
+    nav a:hover{color:#fff}
+    .container{max-width:var(--maxwidth);margin:100px auto 80px;padding:20px}
+    .hero{
+      position:relative;height:64vh;min-height:380px;border-radius:18px;overflow:hidden;
+      background-image: url('images/Conquete-Algerie.jpg'); background-size:cover;background-position:center center;
+      background-size:cover;background-position:center center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.3) 60%);
+    }
+    .hero .overlay{
+      position:absolute;left:40px;bottom:36px;right:40px;color:#fff;
+      text-shadow:0 3px 8px rgba(255,255,255,0.6);max-width:760px;
+      mix-blend-mode: normal;
+    }
+    .hero h1{font-family:var(--font-serif);font-size:40px;margin:0 0 6px color:var(--heading); color:var(--heading); text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+    .hero p{margin:0 0 16px;color:var(--muted);font-size:16px;max-width:760px}
+    .btn{display:inline-block;background:var(--accent);padding:10px 16px;border-radius:10px;color:#080808;font-weight:700;text-decoration:none}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.35));
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border-radius:12px;
+  padding:14px;
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 8px 24px rgba(40,30,20,0.06);
+  color: #1f1f1f;
+}
+    section{margin-top:36px}
+    h2{font-family:var(--font-serif);color:#fff;margin-bottom:8px color:var(--heading);}
+    p.lead{color:var(--muted);margin-top:0}
+    .two-column{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+    .panel{background: #fff;padding:18px;border-radius:12px;border:1px solid rgba(0,0,0,0.06); color:#222;}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px;display:block}
+    footer{margin:60px 0 40px;color:var(--muted);text-align:center;font-size:14px}
+    /* Responsive */
+    @media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}.two-column{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.cards{grid-template-columns:1fr}.hero{height:46vh}.hero h1{font-size:26px}.brand{font-size:14px} nav a{display:none}}
+    /* In-page anchor nav highlight */
+    .nav a.active{color:#fff;border-bottom:2px solid var(--accent);padding-bottom:6px}
+    /* overlay text-on-image effect for inline figures */
+    .figure{
+      position:relative;border-radius:12px;overflow:hidden;
+      background:#111;padding:0;
+    }
+    .figure img{width:100%;height:220px;object-fit:cover;display:block;filter:grayscale(0.04) contrast(0.95)}
+    .figure .fig-caption{
+      position:absolute;left:12px;bottom:12px;padding:10px 12px;border-radius:8px;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+      color:#fff;font-weight:600;font-size:14px;backdrop-filter: blur(2px)
+    }
+    code{background:#0b0b0b;padding:3px 6px;border-radius:6px;color:#dcdcdc}
+  </style>
+
+<!-- START: added-by-assistant - background image only; does not modify site text/content -->
+<style id="assistant-bg-style">
+  html,body{height:100%;}
+  body{margin:0;
+    background-image: linear-gradient(180deg, rgba(0,0,0,0.36), rgba(0,0,0,0.48)), url('https://i.pinimg.com/736x/b8/d3/b6/b8d3b694672648df620055aa4046d061.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    color: inherit;
+  }
+  /* Optional gentle overlay for better text contrast (can be removed later) */
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.28));z-index:0;}
+  /* keep existing site's stacking context by ensuring body children are above overlay */
+  body > *{position:relative;z-index:1}
+</style>
+<!-- END: added-by-assistant -->
+</head>
+<body data-theme="light">
+  <header class="nav">
+    <div class="brand"><div class="logo">5J</div><div>5 juillet 1830 — Prise d'Alger</div></div>
+    <nav id="topnav">
+      <a href="#accueil">Accueil</a>
+      <a href="#contexte">Contexte</a>
+      <a href="#campagne">Campagne</a>
+      <a href="#societe">Société</a>
+      <a href="#resistance">Résistance</a>
+      <a href="#consequences">Conséquences</a>
+      <a href="#galerie">Galerie</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="accueil" class="hero" aria-label="Accueil">
+      <div class="overlay high-contrast-card big-card">
+        <h1>5 juillet 1830 — Prise d'Alger</h1>
+        <p class="lead">Le 5 juillet 1830 marque la chute d'Alger face aux troupes françaises, événement fondateur qui inaugure la longue période coloniale en Algérie. Explorez les causes, le déroulé, les résistances et les conséquences de cet épisode décisif.</p>
+        
+      </div>
+    </section>
+
+    <section id="contexte" class="big-card panel">
+      <h2 class="big-title">Contexte historique et diplomatique</h2>
+      <p class="lead">Avant 1830, la Régence d'Alger est théoriquement sous souveraineté ottomane mais fonctionne de manière quasi-autonome, dirigée par le dey, les janissaires et une oligarchie militaire. Au début du XIXᵉ siècle, la régence est économiquement fragilisée, notamment par une dette ancienne (prêts de marchands comme Bacri et Busnach) et des tensions commerciales avec la France.</p>
+      <div class="two-column" style="margin-top:12px">
+        <div>
+          <h3>Affaire du « coup d’éventail » (1827)</h3>
+          <p>Le 30 avril 1827, le dey Hussein frappe l'envoyé français Pierre Deval d'un éventail lors d'une altercation diplomatique. Cet incident sert de prétexte pour la France et conduit à l'imposition d'un blocus maritime d'Alger, qui durera plusieurs années avant la décision d'envoyer une expédition.</p>
+
+          <h3>Faiblesse internationale</h3>
+          <p>La puissance ottomane décline tandis que la France, sous Charles X, cherche un succès extérieur pour renforcer sa position politique. Le blocus commercial et la volonté de « laver l'affront » mènent à la préparation d'une opération militaire en 1830.</p>
+        </div>
+        <aside>
+          <div class="figure">
+            <img src="images/Conquete-Algerie.jpg" alt="Prise d'Alger (image historique)">
+            <div class="fig-caption">Illustration historique — prise d'Alger (1830). Source : Wikimedia Commons (exemple)</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="campagne" class="big-card panel">
+      <h2>La conquête militaire (juin–juillet 1830)</h2>
+      <p class="lead">La campagne d'Alger est menée par un corps expéditionnaire français important (≈30 000–40 000 hommes) commandé par le général de Bourmont. L'opération débute par un débarquement à Sidi-Ferruch et une série d'engagements qui aboutissent à la capitulation d'Alger le 5 juillet 1830.</p>
+
+      <h3>Chronologie synthétique</h3>
+      <ul>
+        <li><strong>14 juin 1830</strong> — Débarquement à Sidi-Ferruch.</li>
+        <li><strong>19 juin</strong> — Bataille de Staouéli : victoire française et consolidation du camp.</li>
+        <li><strong>24 juin</strong> — Autres escarmouches (Sidi-Khalef).</li>
+        <li><strong>3–5 juillet</strong> — Bombardements et assauts sur Alger ; reddition du dey.</li>
+      </ul>
+
+      <h3>Conséquences immédiates</h3>
+      <p>La reddition d'Alger entraîne la fin de l'autorité du dey et marque le point de départ d'une conquête plus large du territoire algérien : occupations successives des côtes et campagnes militaires pour pacifier l'arrière-pays.</p>
+    </section>
+
+    <section id="societe" class="big-card panel">
+      <h2>Société et culture en 1830</h2>
+      <p class="lead">La population était majoritairement rurale et organisée en tribus. Les zaouïas et confréries soufies jouent un rôle central dans l'éducation, la cohésion sociale et parfois la résistance. Les villes conservent un tissu urbain andalou-arabe-ottoman riche en artisanat et en vie commerçante.</p>
+
+      <div class="cards" aria-hidden="false" role="list">
+        <div class="card"><strong>Organisation tribale</strong><div style="margin-top:8px;color:var(--muted)">Assemblées locales, droit coutumier, interaction entre tribus et pouvoir central (makhzen).</div></div>
+        <div class="card"><strong>Éducation religieuse</strong><div style="margin-top:8px;color:var(--muted)">Kouttabs et médersas : apprentissage du Coran et des sciences religieuses.</div></div>
+        <div class="card"><strong>Vie culturelle</strong><div style="margin-top:8px;color:var(--muted)">Musique, artisanat, traditions andalouses et berbères.</div></div>
+      </div>
+    </section>
+
+    
+<section id="resistance" class="big-card panel">
+  <h2>Réactions et résistances</h2>
+  <p class="lead">La conquête française entraîne une série de résistances locales et nationales, organisées par des chefs militaires, religieux et tribaux. La lutte se prolonge pendant des décennies, à mesure que l'occupation française s'étend au-delà des ports et centres urbains.</p>
+
+  <h3>Figures et formes de la résistance</h3>
+  <ul>
+    <li><strong>Emir Abd el-Kader (1808–1883)</strong> — Chef religieux et militaire, il incarne la résistance organisée dans l'Ouest algérien. À partir de 1832-1834, il rassemble des tribus, mène une guerre de guérilla et crée des structures d'administration autonome avant d'être finalement contraint à la reddition en 1847. Sa lutte est l'exemple le plus connu d'une résistance prolongée et structurée contre la colonisation.</li>
+    <li><strong>Ahmed Bey de Constantine</strong> — Gouverneur résistant dans l'Est, il organise la défense de la région de Constantine et s'oppose aux troupes françaises après la chute d'Alger.</li>
+    <li><strong>Marabouts, zaouïas et chefs tribaux</strong> — Les confréries religieuses (zaouïas) et les marabouts jouent un rôle central pour mobiliser la population, fournir un cadre moral et parfois diriger les soulèvements locaux.</li>
+    <li><strong>Soulèvements paysans et révoltes locales</strong> — Au-delà des chefs connus, de nombreuses insurrections paysannes, pillages de postes et embuscades isolées rendent la pacification difficile pour les forces coloniales.</li>
+  </ul>
+
+  <h3>Durée et intensité</h3>
+  <p>La conquête ne se limite pas à 1830 : elle se poursuit pendant des décennies. Les campagnes pour contrôler l'intérieur (les Hauts-Plateaux, les Aurès, le Dahra) exigent des expéditions militaires répétées. Des grandes insurrections ponctuelles, comme la révolte de 1871 (soulevée notamment dans la région de Kabylie et conduite par des chefs locaux), témoignent de la persistance de l'opposition.</p>
+</section>
+
+
+    <section id="consequences" class="big-card panel">
+      <h2>Conséquences à long terme</h2>
+      <p class="lead">La prise d'Alger ouvre la voie à la colonisation française de peuplement — installation de colons européens, spoliation des terres, réforme administrative et imposition du droit français. Les inégalités foncières et juridiques (indigénat) façonnent la société algérienne durant plus d'un siècle.</p>
+
+      <h3>Transformations</h3>
+      <ol>
+        <li><strong>Colonisation de peuplement</strong> — redistribution des terres aux colons, réforme agraire favorable aux nouvelles exploitations.</li>
+        <li><strong>Réorganisation administrative</strong> — en 1848 l'Algérie est divisée en départements sous administration française.</li>
+        <li><strong>Impact culturel</strong> — diffusion du français, affaiblissement progressif des structures éducatives traditionnelles.</li>
+      </ol>
+    </section>
+
+    
+<section id="politiques" class="big-card panel">
+  <h2>Politiques coloniales et conséquences</h2>
+  <p class="lead">Après la prise d'Alger, la France met progressivement en place des structures civiles et militaires pour administrer le territoire. Les politiques coloniales auront des effets profonds et durables sur l'économie, la société et la démographie.</p>
+
+  <h3>Administration et implantation des colons</h3>
+  <p>L'armée puis l'administration civile installent des garnisons, construisent des infrastructures (ports, routes) et encouragent l'installation de colons européens (les <em>colons</em> ou <em>pieds-noirs</em>). Des terres sont attribuées aux nouveaux arrivants, souvent au détriment des populations locales, par des expropriations ou des ventes forcées.</p>
+
+  <h3>Économie et propriété foncière</h3>
+  <p>La mise en valeur agricole à l'européenne transforme certaines régions : création de grandes exploitations, culture céréalière et viticole pour l'exportation. Ces transformations provoquent des déséquilibres, paupérisation d'une partie des paysans algériens et concentration des terres.</p>
+
+  <h3>Statuts juridiques et inégalités</h3>
+  <p>La coexistence d'un droit français et d'un droit personnel musulman crée un système juridique à deux vitesses. Les populations musulmanes sont souvent soumises à un statut distinct, avec un accès limité aux droits civiques et politiques pendant une longue période.</p>
+
+  <h3>Impact culturel et éducatif</h3>
+  <p>Les politiques éducatives favorisent d'abord les écoles françaises destinées aux enfants européens ; l'accès à l'enseignement pour la population musulmane reste restreint. Les choix linguistiques et culturels favorisent la francisation des élites urbaines, tout en suscitant des réactions de défense des usages locaux (langues, pratiques religieuses).</p>
+
+  <h3>Conséquences à long terme</h3>
+  <p>La colonisation entraîne des transformations durables : recomposition démographique, réorganisation foncière, émergence d'une société coloniale à deux vitesses et, en retour, la formation de mouvements politiques et nationalistes algériens qui aboutiront au XXᵉ siècle au combat pour l'indépendance (obtenue en 1962).</p>
+</section>
+
+
+    <section id="galerie" class="big-card panel">
+      <h2>Galerie & Cartes</h2>
+      <p class="lead">Sélection d'images et cartes historiques. Les visuels ci-dessous sont des exemples : pour une version finale, il est possible d'intégrer des images de Wikimedia Commons et des cartes anciennes (liens fournis dans la version complète).</p>
+
+      
+      <div class="gallery">
+        <figure>
+          <img src="images/Le_coup_d_eventail_1827.jpg" alt="Le coup d'éventail (1827) — scène symbolique">
+          <figcaption>Le « coup d'éventail » (1827) — prétexte diplomatique entre Alger et la France.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/Attaque_d_Alger_par_la_mer_29_Juin_1830_par_Theodore_Gudin.jpg" alt="Attaque d'Alger par la mer, 29 juin 1830 — Théodore Gudin">
+          <figcaption>Bombardement et attaque par la mer, 29 juin 1830 (Théodore Gudin).</figcaption>
+        </figure>
+        <figure>
+          <img src="images/conquete_de_lalgerie._horace_vernet_1837._.jpg" alt="Scène de la conquête — Horace Vernet, 1837">
+          <figcaption>Représentation artistique de la conquête (Horace Vernet, 1837).</figcaption>
+        </figure>
+      </div>
+
+
+      <p style="margin-top:12px;color:var(--muted)">Remarque : Si vous souhaitez, je peux remplacer ces images par des reproductions haute résolution issues des archives (Wikimedia, bibliothèques numériques). Indiquez-moi si vous voulez que je les intègre maintenant.</p>
+    </section>
+
+    </main>
+
+<script>
+  // Smooth scrolling for internal nav
+  document.querySelectorAll('nav a').forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+      // update active
+      document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+      a.classList.add('active');
+    })
+  });
+  // set first nav active
+  document.querySelectorAll('nav a')[0].classList.add('active');
+</script>
+<script>
+function toggleTheme(){
+  const body=document.body;
+  if(body.getAttribute('data-theme')==='dark'){body.setAttribute('data-theme','light');}
+  else{body.setAttribute('data-theme','dark');}
+}
+</script>
+
+<!-- Lightbox script added by assistant: click image to open full-size, click again or press Esc to close -->
+
+<!-- Pointer-tilt interaction for main cards and hero overlay (added by assistant) -->
+<script>
+(function(){
+  const selectors = '.card, .panel, .glass-card, .hero .overlay';
+  function onPointerMove(e){
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    // center-based -0.5..0.5
+    const cx = px - 0.5;
+    const cy = py - 0.5;
+    const ry = (cx * 18).toFixed(2); // rotateY stronger
+    const rx = (-cy * 10).toFixed(2); // rotateX
+    el.style.setProperty('--rx', rx + 'deg');
+    el.style.setProperty('--ry', ry + 'deg');
+    el.style.transform = 'translateY(-14px) translateZ(0) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    el.style.boxShadow = '';
+  }
+  function onLeave(e){
+    const el = e.currentTarget;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+    el.style.transform = '';
+    el.style.boxShadow = '';
+  }
+  document.querySelectorAll(selectors).forEach(function(el){
+    el.addEventListener('pointermove', onPointerMove);
+    el.addEventListener('pointerenter', function(){ el.style.transition = 'transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms ease'; });
+    el.addEventListener('pointerleave', onLeave);
+    // Touch support: on touch move update using touches[0]
+    el.addEventListener('touchmove', function(ev){
+      if(!ev.touches || ev.touches.length===0) return;
+      const t = ev.touches[0];
+      onPointerMove(Object.assign({}, t, { currentTarget: el }));
+    }, {passive:true});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // Create overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'lightbox-overlay hidden';
+  overlay.setAttribute('role','dialog');
+  overlay.setAttribute('aria-hidden','true');
+  overlay.tabIndex = -1;
+
+  const img = document.createElement('img');
+  img.className = 'lightbox-img';
+  img.alt = 'Image agrandie';
+  overlay.appendChild(img);
+  document.body.appendChild(overlay);
+
+  function show(src, alt) {
+    img.src = src;
+    img.alt = alt || '';
+    overlay.classList.remove('hidden');
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+    overlay.focus();
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function hide() {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden','true');
+    document.documentElement.style.overflow = '';
+    img.src = '';
+  }
+
+  // Click on overlay to close
+  overlay.addEventListener('click', function(e){
+    if (e.target === overlay || e.target === img) {
+      hide();
+    }
+  }, {passive:true});
+
+  // Close on Esc
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') hide();
+  });
+
+  // Attach to images within the main content (but not decorative logos in header/footer)
+  const selector = 'main img, .gallery img, #galerie img, article img';
+  document.querySelectorAll(selector).forEach(function(th){
+    // skip if image is marked data-no-lightbox
+    if (th.dataset.noLightbox !== undefined) return;
+    th.style.cursor = 'zoom-in';
+    th.addEventListener('click', function(ev){
+      // If image already open with same src, close
+      if (overlay.classList.contains('show') && img.src.endsWith(th.src)) {
+        hide();
+        return;
+      }
+      show(th.src, th.alt || th.title || '');
+    });
+  });
+
+  // Make overlay close when tapped twice on mobile (handled by click above)
+})();
+</script>
+
+</body>
+</html>

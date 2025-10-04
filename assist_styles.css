@@ -1,0 +1,641 @@
+
+/* ===== Site full-page scrollable background (added by assistant) ===== */
+:root { --bg-overlay: rgba(8,10,14,0.35); --bg-blur: 4px; --content-z: 5; }
+body { position: relative; min-height: 100vh; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url('assets/site-bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: blur(var(--bg-blur));
+  transform: scale(1.03);
+  pointer-events: none;
+  will-change: transform, filter;
+}
+/* gentle dark overlay so text remains readable */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.36));
+  pointer-events: none;
+}
+/* ensure main content sits above background */
+main, header, footer, .container, .site-wrapper { position: relative; z-index: var(--content-z); }
+/* improve text readability */
+body, p, h1, h2, h3, h4, h5, h6 { color: #f6f7f8; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+/* tweak links/buttons */
+a, button { transition: transform 180ms ease, box-shadow 180ms ease; }
+a:hover, button:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+/* ===== gallery responsive fixes for small screens <=425px ===== */
+@media (max-width: 425px) {
+  .gallery, .gallery-grid, .gallery-row { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; }
+  .gallery img, .gallery-grid img, .gallery-row img { width: 100% !important; height: auto !important; object-fit: contain !important; display: block; }
+  .gallery-item { margin: 0 !important; padding: 0 !important; }
+  .gallery .caption, .gallery .title, .caption { position: relative; z-index: calc(var(--content-z) + 1); color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+  /* prevent text overlapping images */
+  .gallery img + .caption, .gallery img + p { margin-top: 6px !important; }
+}
+/* end assistant additions */
+
+
+
+/* Updated top navigation: lighter 'liquid glass' (iOS-like) */
+
+
+/* === Big-card glass matching the top navigation (liquid glass) === */
+.big-card, .high-contrast-card.big-card, .hero .overlay.big-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.36), rgba(255,255,255,0.10)) !important;
+  backdrop-filter: blur(10px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(120%) !important;
+  color: #2b1f16 !important;
+  border: 1px solid rgba(18,12,8,0.06) !important;
+  box-shadow: 0 12px 40px rgba(18,12,8,0.12) !important;
+  border-radius: 12px !important;
+  padding: 1rem !important;
+  transition: transform 240ms cubic-bezier(.2,.9,.3,1), box-shadow 240ms ease, border-color 240ms ease;
+  will-change: transform;
+}
+
+/* Slightly stronger hover lift for big cards on pointer-capable devices */
+@media (hover: hover) and (pointer: fine) {
+  .big-card:hover, .high-contrast-card.big-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 28px 62px rgba(12,8,6,0.20) !important;
+  }
+}
+
+/* Ensure big-card fallback for non-supporting browsers */
+.big-card { background-color: rgba(255,255,250,0.98) !important; }
+
+
+
+/* === High-contrast glass cards for low-color displays === */
+/* Use a mostly-white surface with a warm sub-tint and stronger outline so cards remain distinct on low-quality LCDs */
+.high-contrast-card, .card, .panel, .feature-card, .glass-card, .article-card, .content-card {
+  /* fallback for non-supporting browsers or low-color displays */
+  background-color: #fffdf8 !important; /* warm near-white */
+  background: linear-gradient(180deg, rgba(255,255,250,0.98), rgba(255,252,245,0.96)) !important;
+  /* keep glass when supported */
+  backdrop-filter: blur(8px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
+  /* strong but soft border to read on low-color screens */
+  border: 1px solid rgba(28,20,14,0.08) !important;
+  /* tiny inner hairline to separate from background on low-depth screens */
+  box-shadow: 0 18px 40px rgba(18,12,8,0.10) , inset 0 1px 0 rgba(255,255,255,0.45) !important;
+  border-radius: calc(var(--radius) + 2px) !important;
+  color: #221a14 !important;
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), box-shadow 260ms ease, border-color 260ms ease;
+  will-change: transform;
+}
+
+/* stronger lift on hover for desktop */
+@media (hover: hover) and (pointer: fine) {
+  .high-contrast-card:hover, .card:hover, .panel:hover, .glass-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 28px 70px rgba(14,10,8,0.20), inset 0 1px 0 rgba(255,255,255,0.42) !important;
+    border-color: rgba(28,20,14,0.10) !important;
+  }
+}
+
+/* Reduce transform on small screens so layout stays stable */
+@media (max-width:720px) {
+  .high-contrast-card, .card, .panel { transform: none !important; box-shadow: 0 10px 22px rgba(18,12,8,0.06) !important; }
+  .high-contrast-card:hover, .card:hover, .panel:hover { transform: none !important; }
+}
+
+/* Ensure components using .overlay still get separated */
+.hero .overlay.high-contrast-card { background: transparent !important; box-shadow: none !important; border: none !important; }
+
+header, .site-header, .topbar, nav#main-nav, .global-nav {
+  background: linear-gradient(180deg, rgba(255,255,255,0.36), rgba(255,255,255,0.10)) !important;
+  color: #2b1f16 !important;
+  backdrop-filter: blur(10px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(120%) !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  padding: 0 1rem !important;
+  box-shadow: 0 8px 24px rgba(18,12,8,0.12);
+  border-bottom: 1px solid rgba(18,12,8,0.06);
+  border-radius: 12px;
+  margin: 8px 12px;
+  display: flex;
+  align-items: center;
+  z-index: 60;
+  position: relative;
+}
+header nav a, header nav a:link, header nav a:visited { color: inherit !important; }
+
+
+
+/* === Accessibility & Historical palette adjustments added by assistant === */
+/* Base text - darker neutral for better legibility on light historical backgrounds */
+body, p, li, span {
+    color: #2b2b2b !important;
+    line-height: 1.6 !important;
+}
+
+/* Headings - warm dark brown for a historical feel and good contrast */
+h1, h2, h3, h4, h5, h6 {
+    color: #2c1608 !important;
+    font-weight: 700 !important;
+}
+
+/* Increase main title (h1) size slightly to stand out */
+h1 {
+    font-size: 2.2em !important;
+    letter-spacing: 0.01em;
+}
+
+/* Links: deeper muted burgundy that fits historical palettes */
+a, a:link {
+    color: #6b2f2a !important;
+    text-decoration: underline !important;
+}
+a:visited { color: #5a2a27 !important; }
+
+/* Ensure body backgrounds stay readable (lighten neutral backgrounds if darker) */
+body {
+    background-color: inherit;
+}
+
+/* Target French text and give it a handwritten, period-appropriate feel */
+:lang(fr) {
+    font-family: 'Patrick Hand', 'Segoe UI', Arial, sans-serif !important;
+    font-style: normal !important;
+}
+
+/* If site uses classes for language e.g. .fr, cover them too */
+.fr, .lang-fr {
+    font-family: 'Patrick Hand', 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* Make sure small text is still legible */
+small, .muted {
+    color: #3a3a3a !important;
+}
+
+/* Buttons & nav text */
+button, input, .nav, .menu {
+    color: #2b2b2b !important;
+}
+
+/* End of assistant CSS additions */
+
+
+
+/* === User-requested size increase — approximately double === */
+/* Set a large base font size so normal text appears roughly twice as big as defaults */
+html, body {
+    font-size: 32px !important; /* base text now ~32px (double typical 16px) */
+}
+
+/* Ensure body text uses the new base size */
+body, p, li, span, input, textarea {
+    font-size: 1rem !important; /* equals 32px now */
+    line-height: 1.7 !important;
+}
+
+/* Headings scaled approximately double previous settings */
+h1 { font-size: 4.4em !important; /* ~140px if base 32px — very prominent as requested */ }
+h2 { font-size: 3.6em !important; }
+h3 { font-size: 3.0em !important; }
+h4 { font-size: 2.6em !important; }
+h5 { font-size: 2.2em !important; }
+h6 { font-size: 1.8em !important; }
+
+/* Make small text larger as well so nothing is tiny */
+small, .muted { font-size: 0.9rem !important; }
+
+/* Buttons and nav */
+button, .nav, .menu, .navbar, a.button { font-size: 1rem !important; }
+
+/* Ensure French handwritten font scales with the rest */
+:lang(fr), .fr, .lang-fr {
+    font-size: 1rem !important;
+}
+
+/* Add a lightweight outline for headings on low-contrast backgrounds */
+h1, h2, h3 { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+
+/* End override */
+
+
+
+/* === Strong big-title rules requested by user === */
+/* Make main big-title extremely large and responsive */
+.big-title {
+    font-size: 72px !important;      /* desktop very large */
+    line-height: 1.05 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+    margin-top: 0.3em !important;
+    margin-bottom: 0.4em !important;
+    text-transform: none !important;
+}
+
+/* Slightly smaller but still very large for sub-titles */
+.big-title-sub {
+    font-size: 48px !important;
+    line-height: 1.1 !important;
+    font-weight: 700 !important;
+}
+
+/* Responsive scaling for small screens */
+@media (max-width: 800px) {
+    .big-title { font-size: 42px !important; }
+    .big-title-sub { font-size: 30px !important; }
+}
+
+/* Also make h1/h2/h3 larger globally in case headings weren't marked */
+h1 { font-size: 72px !important; }
+h2 { font-size: 56px !important; }
+h3 { font-size: 44px !important; }
+
+/* Ensure paragraphs remain large as previously set */
+body, p, li, span { font-size: 1rem !important; } /* base as before (32px) */
+
+/* End big-title CSS */
+
+
+
+/* === Global heading unification: make ALL headings match big-title size === */
+h1, h2, h3, h4, h5, h6,
+.title, .site-title, .entry-title, .section-title, .page-title, .post-title, .headline {
+    font-size: 72px !important;
+    line-height: 1.05 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+    margin-top: 0.3em !important;
+    margin-bottom: 0.4em !important;
+}
+
+/* Smaller screens: scale down but still large */
+@media (max-width: 1200px) {
+    h1, h2, h3, h4, h5, h6,
+    .title, .site-title, .entry-title, .section-title, .page-title, .post-title, .headline {
+        font-size: 56px !important;
+    }
+}
+@media (max-width: 800px) {
+    h1, h2, h3, h4, h5, h6,
+    .title, .site-title, .entry-title, .section-title, .page-title, .post-title, .headline {
+        font-size: 38px !important;
+    }
+}
+
+/* If some headings are inline within images/hero, ensure they inherit these sizes */
+img + h1, .hero h1, .hero h2, .banner h1, .jumbotron h1, .masthead h1 {
+    font-size: 72px !important;
+}
+
+/* === Hero / image overlay readability improvements === */
+/* Target common hero/banner text classes and any text directly positioned over images */
+.hero-text, .banner-text, .overlay-text, .hero .title, .hero .caption, .banner .title,
+.jumbotron .title, .masthead .title, .top-hero .title, .hero h1, .hero h2, .banner h1, .banner h2,
+.overlay, .hero, .banner {
+    color: #ffffff !important;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.85) !important;
+}
+
+/* Add a subtle semi-opaque backdrop for overlayed text to guarantee contrast */
+.hero-text span, .banner-text span, .overlay-text span, .hero .title span, .banner .title span,
+.hero .caption span {
+    background: rgba(0,0,0,0.45) !important;
+    padding: 0.18em 0.5em !important;
+    border-radius: 6px !important;
+    display: inline-block !important;
+}
+
+/* If overlay text is directly in an element without span, apply a backdrop */
+.hero-text, .banner-text, .overlay-text, .hero .title, .banner .title, .hero .caption {
+    background: rgba(0,0,0,0.25) !important;
+    padding: 0.15em 0.35em !important;
+    border-radius: 6px !important;
+    display: inline-block !important;
+}
+
+/* Force contrast for links inside hero */
+.hero a, .banner a, .hero a:link, .hero a:visited, .banner a:link, .banner a:visited {
+    color: #ffdca8 !important; /* warm light tone */
+    text-decoration: underline !important;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.85) !important;
+}
+
+/* Ensure buttons on top of images are readable */
+.hero button, .hero .btn, .banner button, .banner .btn {
+    background: rgba(255,255,255,0.9) !important;
+    color: #2b2b2b !important;
+    padding: 0.5em 1em !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3) !important;
+}
+
+/* If some elements use inline color styling, add a strong outline for better legibility */
+.hero *[style], .banner *[style] {
+    text-shadow: 0 3px 10px rgba(0,0,0,0.85) !important;
+}
+
+/* End global heading & hero fixes */
+
+
+
+/* === THEME TOGGLE SUPPORT === */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #222222;
+  --heading-color: #111111;
+  --overlay-text: #ffffff;
+  --overlay-shadow: rgba(0,0,0,0.85);
+}
+[data-theme="dark"] {
+  --bg-color: #1c1c1c;
+  --text-color: #dddddd;
+  --heading-color: #f1f1f1;
+  --overlay-text: #ffffff;
+  --overlay-shadow: rgba(0,0,0,0.95);
+}
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+h1,h2,h3,h4,h5,h6 {
+  color: var(--heading-color);
+}
+
+/* === Specific enlarged custom titles === */
+h2:contains("Affaire du « coup d’éventail »"),
+h2:contains("Faiblesse internationale"),
+h2:contains("La conquête militaire"),
+h2:contains("Chronologie synthétique"),
+h2:contains("Conséquences Société et culture en 1830"),
+h2:contains("Réactions et résistances"),
+h2:contains("Conséquences à long terme"),
+h2:contains("Politiques coloniales et conséquences"),
+h2:contains("Galerie"), h2:contains("Cartes") {
+  font-size: 90px !important;
+  line-height: 1.05;
+  margin: 0.4em 0;
+}
+
+/* Hero subtitle (the grey text under 5 Juillet 1830 title) */
+.hero p, .hero-subtitle {
+  font-size: 32px !important;
+  color: var(--overlay-text) !important;
+  text-shadow: 0 3px 10px var(--overlay-shadow) !important;
+  font-weight: 600 !important;
+}
+
+
+
+/* === Lightbox / Full-image viewer added by assistant === */
+img { cursor: zoom-in; transition: transform 0.25s ease; }
+img:hover { transform: scale(1.02); }
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12,10,8,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  backdrop-filter: blur(6px) saturate(110%);
+}
+
+.lightbox-overlay.hidden { display: none; }
+
+.lightbox-overlay img.lightbox-img {
+  max-width: 95%;
+  max-height: 95%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  border-radius: 8px;
+  cursor: zoom-out;
+}
+
+/* Add subtle transition when opening */
+.lightbox-overlay img.lightbox-img { transform: scale(0.98); transition: transform 180ms ease; }
+.lightbox-overlay.show img.lightbox-img { transform: scale(1); }
+
+/* Ensure gallery thumbnails don't overflow */
+
+
+/* For accessibility: focus outline */
+.lightbox-overlay:focus { outline: 3px solid rgba(255,255,255,0.07); }
+
+/* Make sure text on golden background is readable */
+body { background: var(--bg-skin) !important; color: #2b1f16 !important; }
+
+
+
+/* === Glass / Lifted cards styles added by assistant === */
+:root{
+  --bg-skin: #f3dcc7;
+  --card-glass: rgba(255,255,255,0.36);
+  --card-border: rgba(255,255,255,0.35);
+  --card-shadow: 0 14px 30px rgba(20,14,10,0.18);
+  --card-shadow-strong: 0 22px 50px rgba(18,12,9,0.25);
+}
+
+/* Apply skin-tone background to body (keeps existing var usage too) */
+body { background: var(--bg-skin) !important; }
+
+/* Targetting common "card" patterns in the document and making them glass + lifted */
+.card, .panel, .feature-card, .glass-card, .overlay, .hero .overlay, .article-card, .content-card, 
+
+/* Slightly stronger shadow on hover/focus to accentuate "lifted" feel */
+.card:hover, .panel:hover, .glass-card:hover, 
+
+/* Make hero overlay a bit more glass-like while keeping readable text */
+.hero .overlay {
+  background: transparent !important;
+  padding: 2.2rem 1.6rem;
+  border-radius: calc(var(--radius) + 6px);
+  border: none !important;
+  box-shadow: none !important;
+  text-align: center;
+}
+
+.hero .overlay h1, .hero .overlay p { text-shadow: 0 8px 26px rgba(0,0,0,0.55); color: #0f0b07 !important; }
+
+
+.hero .overlay h1, .hero .overlay p { text-shadow: 0 6px 18px rgba(0,0,0,0.46); color: #100b07 !important; }
+
+
+/* Ensure gallery thumbnails have consistent tiny card styling */
+
+
+/* Accessibility: ensure good contrast for text inside glass cards */
+.card h2, .panel h2, .glass-card h2, .feature-card h2 { color: #2b1f16 !important; }
+.card p, .panel p, .glass-card p { color: #2b1f16 !important; }
+
+/* If some elements used the previous dark background, keep them visible */
+header, footer { background: transparent !important; }
+
+/* Small responsive tweak for mobile so glass doesn't overwhelm */
+@media (max-width: 720px) {
+  .hero .overlay, .card, .panel { backdrop-filter: blur(6px) !important; padding: 1rem !important; }
+}
+
+/* Top navigation: more opaque and slightly smaller */
+.site-header, header, .topbar, nav#main-nav, .global-nav {
+  background: rgba(15,12,8,0.64) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  padding: 0 1rem !important;
+  box-shadow: 0 6px 18px rgba(8,6,4,0.28);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+header nav a { line-height:56px !important; height:56px !important; display:inline-block; vertical-align:middle; }
+
+
+/* Hero overlay centered and readable */
+.hero { position: relative; overflow: visible; min-height: 360px; display: block; }
+.hero .overlay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(100% - 40px); max-width: 1100px; padding: 2.4rem 1.6rem; }
+.hero h1 { font-size: clamp(28px, 6vw, 68px); line-height: 1.02; margin: 0 0 0.6rem 0; }
+.hero p.lead { font-size: clamp(15px, 2.6vw, 22px); margin: 0; opacity: 0.95; }
+@media (max-width:720px) {
+  .hero .overlay { position: static; transform: none; margin: 1rem 0; padding: 1rem; width: auto; }
+  .hero { min-height: auto; }
+}
+
+
+/* Make sure flex containers wrap on small screens */
+.row, .flex-row, .gallery-row, .thumbnails {
+  flex-wrap: wrap !important;
+}
+
+
+
+/* Gallery: horizontal row on large screens, stacked on small screens */
+.gallery, #galerie, .gallery-grid, .gallery-items {
+  display: flex !important;
+  gap: 0.85rem !important;
+  align-items: flex-start;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0.25rem !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gallery img, #galerie img, .gallery-grid img, .gallery-items img {
+  height: 220px;
+  width: auto;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  flex: 0 0 auto;
+}
+
+/* On medium screens allow wrapping into multiple rows if many items */
+@media (max-width: 1200px) and (min-width: 721px) {
+  .gallery { flex-wrap: wrap; }
+  .gallery img { height: 200px; }
+}
+
+/* On small phones: stack into single column */
+@media (max-width: 720px) {
+  .gallery, #galerie, .gallery-grid, .gallery-items {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0.6rem !important;
+    overflow: visible;
+  }
+  .gallery img, #galerie img, .gallery-grid img, .gallery-items img {
+    height: auto !important;
+    width: 100% !important;
+  }
+  .container, main { overflow-x: hidden !important; }
+}
+
+@media (max-width:720px) {
+  .card, .panel, .glass-card { transform: none !important; box-shadow: 0 10px 22px rgba(18,12,8,0.06) !important; }
+  .card:hover, .panel:hover { transform: none !important; }
+}
+
+
+
+/* Ensure hero overlay is perfectly centered over the hero image and text centered */
+.hero { position: relative; overflow: visible; }
+.hero .overlay {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(92%, 1100px) !important;
+  padding: 2.2rem 1.4rem !important;
+  text-align: center !important;
+  display: block;
+}
+.hero .overlay h1 {
+  margin: 0 0 0.45rem 0 !important;
+  font-size: clamp(28px, 6.8vw, 68px) !important;
+  line-height: 1.03 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0f0b07 !important;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.6) !important;
+}
+.hero .overlay p.lead {
+  margin: 0 auto !important;
+  max-width: 900px !important;
+  font-size: clamp(15px, 2.6vw, 20px) !important;
+  color: #120f0c !important;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.45) !important;
+}
+
+/* On small screens, place overlay in flow (not absolute) and center text */
+@media (max-width:720px) {
+  .hero .overlay { position: static !important; transform: none !important; margin: 1rem auto; padding: 1rem !important; }
+  .hero .overlay h1 { font-size: clamp(22px, 6vw, 36px) !important; }
+  .hero .overlay p.lead { font-size: 15px !important; }
+}
+
+
+
+
+/* Strong under-shadow for big cards to separate from background (visible on low-color displays) */
+.big-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(20,16,12,0.06), rgba(255,255,255,0.04)); /* subtle base so backdrop-filter blends */
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 30px 80px rgba(6,4,3,0.42), 0 6px 18px rgba(6,4,3,0.18) !important;
+  border-radius: 12px;
+  padding: 1.2rem;
+  color: inherit;
+  z-index: 10;
+}
+
+/* Additional deeper glow/underlay using pseudo-element for low-color depth */
+.big-card::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px;
+  bottom: -18px;
+  height: 24px;
+  background: radial-gradient(closest-side, rgba(6,4,3,0.28), rgba(6,4,3,0.08));
+  filter: blur(12px);
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Ensure hero overlay keeps its own styles but still gets stronger shadow when big-card */
+.hero .overlay.big-card { box-shadow: 0 36px 110px rgba(6,4,3,0.5) !important; }
+
+/* For small screens reduce shadow to avoid heavy feel */
+@media (max-width:720px) {
+  .big-card { box-shadow: 0 12px 30px rgba(6,4,3,0.18) !important; }
+  .big-card::after { bottom: -10px; height: 14px; filter: blur(8px); }
+}
